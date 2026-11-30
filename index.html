@@ -16,7 +16,7 @@ img, video { max-width: 100%; display: block; }
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@600;700&family=Fira+Sans:wght@400;600&family=PT+Serif:ital@0;1&display=swap">
 <style>
-/* Макет: одна колонка как дорожный лист; сверху — «трасса» песни по частям и доли трёх линий клипа, ниже 113 кадров по частям с отметками времени */
+/* Макет: одна колонка как дорожный лист; сверху — «трасса» песни по частям и доли трёх линий клипа, ниже 114 кадров по частям, у связанных — чем кадр сцеплен с предыдущим с отметками времени */
 :root {
   --paper: #eceee8;
   --surface: #f7f8f4;
@@ -155,43 +155,61 @@ table.cost tr.total td { font-weight: 600; border-top: 2px solid var(--ink); bor
 .film figcaption { font-size: .92rem; color: var(--muted); }
 .film figcaption b { color: var(--ink); font-weight: 600; }
 .draft { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.link { display: block; margin-top: 3px; font-size: .86rem; color: var(--hwy); }
+.link b { font-weight: 600; }
+.draft details summary { cursor: pointer; font-family: var(--f-sign); font-weight: 600; letter-spacing: .03em; color: var(--muted); }
+.draft details[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">PhoenixSonata · сценарий клипа · черновик 2.1 · 28.11.2026 · первые 30 секунд готовы</div>
+  <div class="eyebrow">PhoenixSonata · сценарий клипа · черновик 2.2 · 30.11.2026</div>
   <h1>Ride On</h1>
   <p class="lead">Уставший человек, старая карта с жирной отметкой и дорога до неё. В конце — вид, ради которого стоило ехать, и те, кто приехал следом.</p>
-  <p class="meta">Клип ≈ 4:01: 10 секунд до песни и песня 3:51. 113 кадров, в среднем по 2.1 с. Кадры режутся по тактам песни (≈ 96 ударов в минуту, такт ≈ 2,5 с): в куплетах кадр длится такт, в припевах — полтакта.</p>
+  <p class="meta">Клип ≈ 4:01: 10 секунд до песни и песня 3:51. 114 кадров, в среднем по 2.1 с. Кадры режутся по тактам песни (≈ 96 ударов в минуту, такт ≈ 2,5 с): в куплетах кадр длится такт, в припевах — полтакта.</p>
 </header>
 
 <section class="draft" id="draft30">
-  <div class="eyebrow">Черновик видео · 28.11.2026, склейка исправлена 29.11</div>
+  <div class="eyebrow">Черновик видео · 30.11.2026 · связки между кадрами</div>
   <h2>Первые 30 секунд</h2>
-  <p>Кадры 1–14: 10 секунд до песни и песня до 0:20. Три варианта, чтобы сравнить нейросети: H3 Max, смесь и Kling 4.0. Скажите, какой лучше и что поправить.</p>
+  <p>Кадры 1–15 по черновику 2.2: 10 секунд до песни и песня до 0:20. Переделано по замечаниям о связях между кадрами. Монтаж в двух роликах одинаковый, второй обработан «под плёнку».</p>
   <div class="film">
     <figure>
-      <video controls preload="metadata" playsinline src="video/ride-on-30s-v1.mp4"></video>
-      <figcaption><b>Вариант 1.</b> Все кадры — нейросеть H3 Max; поющий кадр 11 — OmniHuman 1.5 (1080p).</figcaption>
+      <video controls preload="metadata" playsinline src="video/ride-on-30s-v4.mp4"></video>
+      <figcaption><b>Вариант 4 — связки.</b> Новые дубли Kling 4.0: спальня, кухня, подъезд, за рулём, заправка. Остальные кадры — из варианта 3.</figcaption>
     </figure>
     <figure>
-      <video controls preload="metadata" playsinline src="video/ride-on-30s-v2.mp4"></video>
-      <figcaption><b>Вариант 2.</b> Кадры 5, 12 и 13 — Kling 4.0, поющий кадр 11 — OmniHuman 2 (720p). Остальное как в варианте 1.</figcaption>
-    </figure>
-    <figure>
-      <video controls preload="metadata" playsinline src="video/ride-on-30s-v3.mp4"></video>
-      <figcaption><b>Вариант 3.</b> Все кадры — Kling 4.0; поющий кадр 11 — OmniHuman 1.5 (1080p), как в варианте 1.</figcaption>
+      <video controls preload="metadata" playsinline src="video/ride-on-30s-v4-film.mp4"></video>
+      <figcaption><b>Вариант 4 «под плёнку».</b> Тот же монтаж, но цвет спокойнее, есть зерно и лёгкое покачивание, как при съёмке с рук. Сравните: какой выглядит живее?</figcaption>
     </figure>
   </div>
   <ul class="plain">
-    <li>Звук до песни (вибрация телефона, кофеварка, гудок) нейросеть сочинила сама — в каждом варианте свой, проверьте на слух.</li>
-    <li>29.11: склейки выставлены точно на доли песни (раньше картинка к 0:20 обгоняла музыку на 0,3 с, и губы опережали голос); звук до песни выровнен, без треска и обрывов на склейках.</li>
-    <li>Губы в кадре 11 (0:10–0:13) должны попадать в «Sunrise, coffee in my cup» — это главное, что проверяем.</li>
-    <li>Участник 1 сделан по старым фото, но уже улыбается. С новыми фото станет точнее.</li>
+    <li><b>Что связано.</b> 1 → 2: тянется к телефону — рука переворачивает телефон. 3: тот же план, что в кадре 1, — встаёт и уходит вправо. 4: кухня сначала пустая, он входит слева; удар ладонью по столу — и с улицы гудок. 5 → 6 → 7: смотрит вниз — вид во двор — улыбается и уходит от окна. 8: дверь подъезда открывается, он выходит, на ходу надевая куртку. 9 → 10: бросок ключей — ловля. 13 → 14: косится в окно — мимо проносится заправка.</li>
+    <li><b>Заправка.</b> В прошлых вариантах пикап стоял у колонок и уезжал, и это читалось как «уезжают с заправки». Теперь он проносится мимо, не сбавляя хода: в песне «didn't fill up» — не заправились. На заправку они заезжают во втором куплете, на Route 9.</li>
+    <li><b>Подёргивание убрано.</b> Нейросети снимают 24 кадра в секунду, а прошлые варианты собирались в 25, поэтому раз в секунду кадр повторялся. Теперь сборка идёт в 24.</li>
+    <li>Пение (кадр 12, 0:10–0:13) и кадры 6, 9–11, 15 — те же, что в варианте 3. Звук до песни по-прежнему сочинила нейросеть.</li>
   </ul>
+  <details>
+    <summary>Прежние варианты, 28–29.11, без связок (номера кадров — по черновику 2.1)</summary>
+    <div class="film">
+      <figure>
+        <video controls preload="none" playsinline src="video/ride-on-30s-v1.mp4"></video>
+        <figcaption><b>Вариант 1.</b> Все кадры — нейросеть H3 Max; поющий кадр — OmniHuman 1.5 (1080p).</figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" playsinline src="video/ride-on-30s-v2.mp4"></video>
+        <figcaption><b>Вариант 2.</b> Кадры 5, 12 и 13 — Kling 4.0, поющий кадр — OmniHuman 2 (720p). Остальное как в варианте 1.</figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" playsinline src="video/ride-on-30s-v3.mp4"></video>
+        <figcaption><b>Вариант 3.</b> Все кадры — Kling 4.0; поющий кадр — OmniHuman 1.5 (1080p).</figcaption>
+      </figure>
+    </div>
+  </details>
 </section>
+
 
 
 <section>
@@ -203,8 +221,10 @@ table.cost tr.total td { font-weight: 600; border-top: 2px solid var(--ink); bor
     <li>Три линии примерно поровну: дорога, сюжет, перформанс.</li>
     <li>Заправка с людьми, девушки (ваши жёны), общий припев и полароид. В финале девушки приезжают следом.</li>
     <li>Ночь, дождь и мотель: один спит, другой изучает карту и будит его.</li>
-    <li>113 кадров по 1–3 секунды вместо 48.</li>
-    <li>28.11: кадр 6 — без закатывания глаз; кадр 12 — кофе в закрытой термокружке; кадр 77 — вместо пустого бака (только что заправились) затопленная дорога.</li>
+    <li>114 кадров по 1–3 секунды вместо 48.</li>
+    <li>28.11 (номера по черновику 2.1): кадр 6 — без закатывания глаз; кадр 12 — кофе в закрытой термокружке; кадр 77 — вместо пустого бака (только что заправились) затопленная дорога.</li>
+    <li><b>30.11: связки между кадрами.</b> Действие или взгляд переходит из кадра в кадр: тянется к телефону — рука переворачивает телефон; встаёт и уходит из кадра — входит в кадр на кухне; смотрит в окно — вид из окна. У 42 склеек из 113 есть связка — она подписана под кадром. Остальные — переходы между перформансом и сюжетом или смена сцены, там связь не нужна.</li>
+    <li>30.11: до песни теперь 7 кадров, поэтому номера со старого 4-го сдвинулись на один (всего 114). Кадр 14: пикап проносится мимо заправки, собаки провожают его взглядом — «didn't fill up», не заправились. Заезжают на заправку во втором куплете, на Route 9. Кадры 95 и 96 поменялись местами: сначала замершие лица, потом сразу вид — на первую долю финального припева.</li>
   </ul>
 </section>
 
@@ -260,7 +280,7 @@ table.cost tr.total td { font-weight: 600; border-top: 2px solid var(--ink); bor
   <p class="meta">Доли по времени песни: дорога 66 с, сюжет 89 с, перформанс 76 с. Плюс 10 секунд сюжета до песни. Сюжета чуть больше: в нём теперь больше событий.</p>
   <div class="lines3">
     <div class="who"><b>Дорога</b><span class="role">28 кадров</span><span>Красивые кадры езды: рассветная трасса, поля, пыль, ливень ночью, серпантин, вид с высоты.</span></div>
-    <div class="who"><b>Сюжет</b><span class="role">46 кадров</span><span>Дом, карта и отметка, заправка, девушки, полароид, мотель, приезд к цели.</span></div>
+    <div class="who"><b>Сюжет</b><span class="role">47 кадров</span><span>Дом, карта и отметка, заправка, девушки, полароид, мотель, приезд к цели.</span></div>
     <div class="who"><b>Перформанс</b><span class="role">39 кадров, из них 23 с пением</span><span>В куплетах — только сверхкрупно: губы, пальцы на струнах. В первом припеве камера отъезжает, и видно, что они сидят на машине посреди дороги. Во втором — поют вместе с людьми на заправке. В финале — на краю обрыва, вместе с девушками.</span></div>
   </div>
 </section>
@@ -281,210 +301,211 @@ table.cost tr.total td { font-weight: 600; border-top: 2px solid var(--ink); bor
   <div class="shots">
     <figure>
       <img src="img/frame-15-violin.jpg" alt="Участник 2 в оливковой куртке играет на скрипке, стоя в кузове голубого пикапа на дороге среди полей; у обочины знак шоссе 9" loading="lazy">
-      <figcaption><b>Кадр 41, проигрыш со скрипкой.</b> Участник 2 играет на скрипке в кузове едущего пикапа, у обочины знак «9».</figcaption>
+      <figcaption><b>Кадр 42, проигрыш со скрипкой.</b> Участник 2 играет на скрипке в кузове едущего пикапа, у обочины знак «9».</figcaption>
     </figure>
     <figure>
       <img src="img/frame-11-both.jpg" alt="Участник 1 в чёрной кожаной куртке играет на акустической гитаре на откинутом борту пикапа, рядом стоит и поёт участник 2 в оливковой куртке; на борту раскрытый футляр со скрипкой" loading="lazy">
-      <figcaption><b>Близко к кадрам 57–60 (заправка).</b> Участник 1 на борту с акустикой, участник 2 поёт рядом. Хмурое лицо участника 1 нейросеть взяла с исходных фото: на всех шести он хмурится. С новыми фото, где у него спокойное лицо, это уйдёт.</figcaption>
+      <figcaption><b>Близко к кадрам 58–61 (заправка).</b> Участник 1 на борту с акустикой, участник 2 поёт рядом. Хмурое лицо участника 1 нейросеть взяла с исходных фото: на всех шести он хмурится. С новыми фото, где у него спокойное лицо, это уйдёт.</figcaption>
     </figure>
     <figure>
       <img src="img/violin-closeup.jpg" alt="Участник 2 крупно со скрипкой у дороги на закате, позади голубой пикап не в фокусе" loading="lazy">
-      <figcaption><b>Скрипка крупно (кадр 43) — неудачная проба.</b> Лицо похоже, но скрипка прижата к груди, а играют, держа её под подбородком. Такой кадр нужно переделать.</figcaption>
+      <figcaption><b>Скрипка крупно (кадр 44) — неудачная проба.</b> Лицо похоже, но скрипка прижата к груди, а играют, держа её под подбородком. Такой кадр нужно переделать.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <h2>Раскадровка</h2>
-  <p class="meta"><span class="tag road">дорога</span> <span class="tag plot">сюжет</span> <span class="tag perf">перформанс</span> — линия клипа. <span class="tag sing">поёт</span> — губы участника 2 под голос. Время — по песне; «до песни» — 10 секунд перед ней.</p>
+  <p class="meta"><span class="tag road">дорога</span> <span class="tag plot">сюжет</span> <span class="tag perf">перформанс</span> — линия клипа. <span class="tag sing">поёт</span> — губы участника 2 под голос. Время — по песне; «до песни» — 10 секунд перед ней. <span class="link" style="display:inline">↳ связка</span> — чем кадр сцеплен с предыдущим: движением, взглядом, звуком, предметом или возвратом к тому же плану.</p>
 </section>
 
 <div class="part" id="pre">
-  <div class="part-head"><h3>До песни</h3><span class="t">≈ 10 с тишины</span><span class="note">6 кадров</span><span class="note">звуки квартиры, в конце — гудок машины</span></div>
+  <div class="part-head"><h3>До песни</h3><span class="t">≈ 10 с тишины</span><span class="note">7 кадров</span><span class="note">звуки квартиры, в конце — гудок машины</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">1</span><span class="time">до песни, 2,0 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Рассвет за окном. Участник 2 сидит на краю кровати, лицо в ладонях: не выспался, всё надоело.</span></div></li>
-    <li class="fr"><span class="n">2</span><span class="time">до песни, 1,5 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Крупно: телефон на столе без конца вибрирует от сообщений. Он переворачивает его экраном вниз.</span></div></li>
-    <li class="fr"><span class="n">3</span><span class="time">до песни, 1,5 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Кухня: кофеварка хрипит и выдаёт пустую чашку. Он бьёт ладонью по столу.</span></div></li>
-    <li class="fr"><span class="n">4</span><span class="time">до песни, 2,0 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Под окном сигналит машина. Он раздражённо отдёргивает штору.</span></div></li>
-    <li class="fr"><span class="n">5</span><span class="time">до песни, 1,5 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Во дворе голубой пикап. Участник 1 высунулся из окна, улыбается и машет: «выходи».</span></div></li>
-    <li class="fr"><span class="n">6</span><span class="time">до песни, 1,5 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 2 на секунду замирает у окна, улыбается и хватает куртку.</span></div></li>
+    <li class="fr"><span class="n">1</span><span class="time">до песни, 1,75 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Рассвет. Участник 2 сидит на краю кровати, лицо в ладонях. На тумбочке жужжит телефон — он, не поднимая головы, тянется к нему рукой.</span></div></li>
+    <li class="fr"><span class="n">2</span><span class="time">до песни, 1 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Крупно: рука ложится на дрожащий телефон и переворачивает его экраном вниз.</span><span class="link">↳ связка с кадром 1: <b>движение</b> — рука из кадра 1 дотягивается до телефона</span></div></li>
+    <li class="fr"><span class="n">3</span><span class="time">до песни, 1,5 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Снова кровать, тот же план, что в кадре 1: он тяжело выдыхает, встаёт и уходит из кадра вправо.</span><span class="link">↳ связка с кадром 2: <b>возврат</b> — тот же план, что в кадре 1</span></div></li>
+    <li class="fr"><span class="n">4</span><span class="time">до песни, 2 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Кухня, пусто. Он входит в кадр слева, жмёт кнопку кофеварки — та хрипит и выдаёт пару капель. Удар ладонью по столу — и в ту же секунду с улицы гудит машина.</span><span class="link">↳ связка с кадром 3: <b>выход → вход</b> — ушёл из кадра 3 вправо — входит слева</span></div></li>
+    <li class="fr"><span class="n">5</span><span class="time">до песни, 1,5 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>У окна: держит штору и раздражённо смотрит вниз, гудок ещё звучит.</span><span class="link">↳ связка с кадром 4: <b>звук</b> — гудок, начавшийся на кухне, звучит дальше</span></div></li>
+    <li class="fr"><span class="n">6</span><span class="time">до песни, 1 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Вид из окна сверху: голубой пикап, участник 1 высунулся из кабины и машет: «выходи».</span><span class="link">↳ связка с кадром 5: <b>взгляд</b> — смотрит вниз — видим то, что видит он</span></div></li>
+    <li class="fr"><span class="n">7</span><span class="time">до песни, 1,25 с<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Снова у окна, тот же план, что в кадре 5: лицо оттаивает, улыбка — он отворачивается и уходит.</span><span class="link">↳ связка с кадром 6: <b>возврат</b> — тот же план, что в кадре 5</span></div></li>
   </ol>
 </div>
 <div class="part" id="intro">
   <div class="part-head"><h3>Вступление</h3><span class="t">0:00–0:10</span><span class="note">4 кадра</span><span class="note">вступает гитара</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">7</span><span class="time">0:00–0:03<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Дверь подъезда распахивается, он выходит в рассветный свет.</span></div></li>
-    <li class="fr"><span class="n">8</span><span class="time">0:03–0:05<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 перебирается на пассажирское место и кидает ему ключи.</span></div></li>
-    <li class="fr"><span class="n">9</span><span class="time">0:05–0:08<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Крупно: ключи ловят в воздухе.</span></div></li>
-    <li class="fr"><span class="n">10</span><span class="time">0:08–0:10<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап выезжает из спящего двора на пустую улицу.</span></div></li>
+    <li class="fr"><span class="n">8</span><span class="time">0:00–0:03<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Дверь подъезда распахивается, он выходит в рассветный свет, на ходу натягивая куртку.</span><span class="link">↳ связка с кадром 7: <b>выход → вход</b> — ушёл от окна — выходит из подъезда</span></div></li>
+    <li class="fr"><span class="n">9</span><span class="time">0:03–0:05<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 видит его из кабины, перебирается на пассажирское место и бросает ключи в окно.</span><span class="link">↳ связка с кадром 8: <b>взгляд</b> — участник 1 смотрит на выходящего друга</span></div></li>
+    <li class="fr"><span class="n">10</span><span class="time">0:05–0:08<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Крупно: ключи ловят в воздухе.</span><span class="link">↳ связка с кадром 9: <b>движение</b> — бросок — ловля</span></div></li>
+    <li class="fr"><span class="n">11</span><span class="time">0:08–0:10<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап выезжает из спящего двора на пустую улицу.</span></div></li>
   </ol>
 </div>
 <div class="part" id="v1">
   <div class="part-head"><h3>Куплет 1</h3><span class="t">0:10–0:31</span><span class="note">9 кадров</span><span class="note">дорога и загадка на карте; перформанс — только сверхкрупно</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">11</span><span class="time">0:10–0:13<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: губы и борода участника 2, поёт. Где он, пока не видно.</span><span class="lyric">Sunrise, coffee in my cup</span></div></li>
-    <li class="fr"><span class="n">12</span><span class="time">0:13–0:15<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Участник 2 за рулём, в подстаканнике термокружка с кофе, крышка закрыта; в лобовое стекло бьёт рассвет.</span></div></li>
-    <li class="fr"><span class="n">13</span><span class="time">0:15–0:18<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап проносится мимо заправки: две собаки у колонок поднимают головы.</span><span class="lyric">Gas station dogs, didn&#x27;t fill up</span></div></li>
-    <li class="fr"><span class="n">14</span><span class="time">0:18–0:20<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: пальцы участника 1 на струнах акустики.</span></div></li>
-    <li class="fr"><span class="n">15</span><span class="time">0:20–0:23<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 достаёт из бардачка старую карту, мягкую на сгибах.</span><span class="lyric">Dad&#x27;s old map, soft at the creases</span></div></li>
-    <li class="fr"><span class="n">16</span><span class="time">0:23–0:24<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Разворачивает её на коленях. На карте жирная отметка, обведённая несколько раз.</span></div></li>
-    <li class="fr"><span class="n">17</span><span class="time">0:24–0:26<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Палец стучит по отметке. Участник 2 косится: «что там?» — участник 1 пожимает плечами: «вот и узнаем».</span></div></li>
-    <li class="fr"><span class="n">18</span><span class="time">0:26–0:28<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап сворачивает с трассы на просёлок, пыль светится в низком солнце.</span><span class="lyric">Took the back road — it releases</span></div></li>
-    <li class="fr"><span class="n">19</span><span class="time">0:28–0:31<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: глаза и губы участника 2, поёт.</span></div></li>
+    <li class="fr"><span class="n">12</span><span class="time">0:10–0:13<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: губы и борода участника 2, поёт. Где он, пока не видно.</span><span class="lyric">Sunrise, coffee in my cup</span></div></li>
+    <li class="fr"><span class="n">13</span><span class="time">0:13–0:15<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Участник 2 за рулём, в подстаканнике термокружка с закрытой крышкой; в лобовое стекло бьёт рассвет. В конце он косится в боковое окно.</span></div></li>
+    <li class="fr"><span class="n">14</span><span class="time">0:15–0:18<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Заправка у дороги: две собаки у колонок поднимают головы — пикап проносится мимо, не сбавляя хода, и собаки провожают его взглядом.</span><span class="lyric">Gas station dogs, didn&#x27;t fill up</span><span class="link">↳ связка с кадром 13: <b>взгляд</b> — косится в окно — мимо проносится заправка; не заправились, как в строке песни</span></div></li>
+    <li class="fr"><span class="n">15</span><span class="time">0:18–0:20<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: пальцы участника 1 на струнах акустики.</span></div></li>
+    <li class="fr"><span class="n">16</span><span class="time">0:20–0:23<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Та же рука открывает бардачок: участник 1 достаёт старую карту, мягкую на сгибах.</span><span class="lyric">Dad&#x27;s old map, soft at the creases</span><span class="link">↳ связка с кадром 15: <b>предмет</b> — рука участника 1: со струн — на бардачок</span></div></li>
+    <li class="fr"><span class="n">17</span><span class="time">0:23–0:24<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Разворачивает её на коленях. На карте жирная отметка, обведённая несколько раз.</span><span class="link">↳ связка с кадром 16: <b>движение</b> — карту разворачивают</span></div></li>
+    <li class="fr"><span class="n">18</span><span class="time">0:24–0:26<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Палец стучит по отметке. Участник 2 косится: «что там?» — участник 1 пожимает плечами: «вот и узнаем».</span><span class="link">↳ связка с кадром 17: <b>движение</b> — палец ложится на отметку</span></div></li>
+    <li class="fr"><span class="n">19</span><span class="time">0:26–0:28<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап сворачивает с трассы на просёлок, пыль светится в низком солнце.</span><span class="lyric">Took the back road — it releases</span><span class="link">↳ связка с кадром 18: <b>смысл</b> — «вот и узнаем» — и сворачивают</span></div></li>
+    <li class="fr"><span class="n">20</span><span class="time">0:28–0:31<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: глаза и губы участника 2, поёт.</span></div></li>
   </ol>
 </div>
 <div class="part" id="pc1">
   <div class="part-head"><h3>Предприпев 1</h3><span class="t">0:31–0:48</span><span class="note">9 кадров</span><span class="note">кадры всё короче</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">20</span><span class="time">0:31–0:33<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Участник 2 опускает стекло, ветер бьёт в лицо, он впервые смеётся.</span><span class="lyric">Windows down, feel the wind blow free</span></div></li>
-    <li class="fr"><span class="n">21</span><span class="time">0:33–0:36<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: медиатор бьёт по струнам.</span></div></li>
-    <li class="fr"><span class="n">22</span><span class="time">0:36–0:38<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Рука участника 1 «плывёт» по ветру за окном, мимо летят поля.</span><span class="lyric">Night is young, just the road and me</span></div></li>
-    <li class="fr"><span class="n">23</span><span class="time">0:38–0:39<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: участник 2 поёт.</span></div></li>
-    <li class="fr"><span class="n">24</span><span class="time">0:39–0:41<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Зеркало заднего вида: город тает позади.</span><span class="lyric">Leave the rearview far behind</span></div></li>
-    <li class="fr"><span class="n">25</span><span class="time">0:41–0:42<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: аккорд на грифе.</span></div></li>
-    <li class="fr"><span class="n">26</span><span class="time">0:42–0:43<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Низкий план: колёса по дороге.</span></div></li>
-    <li class="fr"><span class="n">27</span><span class="time">0:43–0:46<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно; на последнем слове камера начинает отъезжать.</span><span class="lyric">So let&#x27;s ride</span></div></li>
-    <li class="fr"><span class="n">28</span><span class="time">0:46–0:48<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Вид сверху: пустая дорога среди полей и пикап, остановившийся прямо на ней.</span></div></li>
+    <li class="fr"><span class="n">21</span><span class="time">0:31–0:33<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Участник 2 опускает стекло, ветер бьёт в лицо, он впервые смеётся.</span><span class="lyric">Windows down, feel the wind blow free</span></div></li>
+    <li class="fr"><span class="n">22</span><span class="time">0:33–0:36<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: медиатор бьёт по струнам.</span></div></li>
+    <li class="fr"><span class="n">23</span><span class="time">0:36–0:38<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Рука участника 1 «плывёт» по ветру за окном, мимо летят поля.</span><span class="lyric">Night is young, just the road and me</span><span class="link">↳ связка с кадром 22: <b>смысл</b> — то же открытое окно и тот же ветер</span></div></li>
+    <li class="fr"><span class="n">24</span><span class="time">0:38–0:39<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: участник 2 поёт.</span></div></li>
+    <li class="fr"><span class="n">25</span><span class="time">0:39–0:41<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Зеркало заднего вида: город тает позади.</span><span class="lyric">Leave the rearview far behind</span></div></li>
+    <li class="fr"><span class="n">26</span><span class="time">0:41–0:42<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: аккорд на грифе.</span></div></li>
+    <li class="fr"><span class="n">27</span><span class="time">0:42–0:43<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Низкий план: колёса по дороге.</span></div></li>
+    <li class="fr"><span class="n">28</span><span class="time">0:43–0:46<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно; на последнем слове камера начинает отъезжать.</span><span class="lyric">So let&#x27;s ride</span></div></li>
+    <li class="fr"><span class="n">29</span><span class="time">0:46–0:48<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Вид сверху: пустая дорога среди полей и пикап, остановившийся прямо на ней.</span><span class="link">↳ связка с кадром 28: <b>движение камеры</b> — отъезд от лица продолжается — уже с высоты</span></div></li>
   </ol>
 </div>
 <div class="part" id="ch1">
   <div class="part-head"><h3>Припев 1</h3><span class="t">0:48–1:11</span><span class="note">12 кадров</span><span class="note">камера отъезжает: они сидят на машине посреди дороги</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">29</span><span class="time">0:48–0:51<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Отъезд камеры от лица участника 2: оба сидят на капоте пикапа посреди пустой дороги и играют.</span><span class="lyric">Ride on, Ride on</span></div></li>
-    <li class="fr"><span class="n">30</span><span class="time">0:51–0:52<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Участник 1 на капоте с акустикой.</span></div></li>
-    <li class="fr"><span class="n">31</span><span class="time">0:52–0:53<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Средний план: участник 2 поёт.</span><span class="lyric">Head held high</span></div></li>
-    <li class="fr"><span class="n">32</span><span class="time">0:53–0:56<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Общий план сбоку: оба на капоте, дорога уходит к горизонту.</span><span class="lyric">No guide, no plan, no reason why</span></div></li>
-    <li class="fr"><span class="n">33</span><span class="time">0:56–0:57<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Руки на грифе, солнце в кадре.</span></div></li>
-    <li class="fr"><span class="n">34</span><span class="time">0:57–0:58<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно.</span></div></li>
-    <li class="fr"><span class="n">35</span><span class="time">0:58–1:01<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>С высоты: пикап с двумя на капоте — точка на дороге.</span><span class="lyric">Ride on, And on</span></div></li>
-    <li class="fr"><span class="n">36</span><span class="time">1:01–1:02<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт.</span><span class="lyric">No way out</span></div></li>
-    <li class="fr"><span class="n">37</span><span class="time">1:02–1:03<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Участник 1 смеётся, не переставая играть.</span></div></li>
-    <li class="fr"><span class="n">38</span><span class="time">1:03–1:06<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Оба крупно, участник 2 поёт.</span><span class="lyric">If we get lost, we&#x27;ll figure out</span></div></li>
-    <li class="fr"><span class="n">39</span><span class="time">1:06–1:08<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Спрыгивают с капота, участник 1 кладёт гитару в кузов.</span></div></li>
-    <li class="fr"><span class="n">40</span><span class="time">1:08–1:11<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап трогается и уходит по дороге, в кузове поблёскивает гриф гитары.</span></div></li>
+    <li class="fr"><span class="n">30</span><span class="time">0:48–0:51<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Отъезд камеры от лица участника 2: оба сидят на капоте пикапа посреди пустой дороги и играют.</span><span class="lyric">Ride on, Ride on</span><span class="link">↳ связка с кадром 29: <b>возврат</b> — отъезд от лица раскрывает, где они</span></div></li>
+    <li class="fr"><span class="n">31</span><span class="time">0:51–0:52<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Участник 1 на капоте с акустикой.</span></div></li>
+    <li class="fr"><span class="n">32</span><span class="time">0:52–0:53<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Средний план: участник 2 поёт.</span><span class="lyric">Head held high</span></div></li>
+    <li class="fr"><span class="n">33</span><span class="time">0:53–0:56<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Общий план сбоку: оба на капоте, дорога уходит к горизонту.</span><span class="lyric">No guide, no plan, no reason why</span></div></li>
+    <li class="fr"><span class="n">34</span><span class="time">0:56–0:57<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Руки на грифе, солнце в кадре.</span></div></li>
+    <li class="fr"><span class="n">35</span><span class="time">0:57–0:58<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно.</span></div></li>
+    <li class="fr"><span class="n">36</span><span class="time">0:58–1:01<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>С высоты: пикап с двумя на капоте — точка на дороге.</span><span class="lyric">Ride on, And on</span></div></li>
+    <li class="fr"><span class="n">37</span><span class="time">1:01–1:02<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт.</span><span class="lyric">No way out</span></div></li>
+    <li class="fr"><span class="n">38</span><span class="time">1:02–1:03<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Участник 1 смотрит на поющего друга и смеётся, не переставая играть.</span><span class="link">↳ связка с кадром 37: <b>взгляд</b> — смотрит на того, кто поёт</span></div></li>
+    <li class="fr"><span class="n">39</span><span class="time">1:03–1:06<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Оба крупно, участник 2 поёт; на последнем слове оба соскальзывают с капота.</span><span class="lyric">If we get lost, we&#x27;ll figure out</span></div></li>
+    <li class="fr"><span class="n">40</span><span class="time">1:06–1:08<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Ботинки ударяют в асфальт; участник 1 кладёт гитару в кузов.</span><span class="link">↳ связка с кадром 39: <b>движение</b> — соскользнули с капота — приземлились</span></div></li>
+    <li class="fr"><span class="n">41</span><span class="time">1:08–1:11<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап трогается и уходит по дороге, в кузове поблёскивает гриф гитары.</span><span class="link">↳ связка с кадром 40: <b>предмет</b> — гитара в кузове</span></div></li>
   </ol>
 </div>
 <div class="part" id="inst1">
   <div class="part-head"><h3>Проигрыш</h3><span class="t">1:11–1:19</span><span class="note">3 кадра</span><span class="note">скрипка</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">41</span><span class="time">1:11–1:14<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Скрипка: участник 2 играет, стоя в кузове едущего пикапа (за рулём участник 1).</span></div></li>
-    <li class="fr"><span class="n">42</span><span class="time">1:14–1:16<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап на дороге, мимо проплывает указатель Route 9.</span></div></li>
-    <li class="fr"><span class="n">43</span><span class="time">1:16–1:19<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Скрипка крупно: смычок и пальцы на грифе.</span></div></li>
+    <li class="fr"><span class="n">42</span><span class="time">1:11–1:14<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Скрипка: участник 2 играет, стоя в кузове едущего пикапа (за рулём участник 1).</span><span class="link">↳ связка с кадром 41: <b>предмет</b> — тот же кузов — теперь в нём скрипка</span></div></li>
+    <li class="fr"><span class="n">43</span><span class="time">1:14–1:16<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап на дороге, мимо проплывает указатель Route 9.</span></div></li>
+    <li class="fr"><span class="n">44</span><span class="time">1:16–1:19<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Скрипка крупно: смычок и пальцы на грифе.</span></div></li>
   </ol>
 </div>
 <div class="part" id="v2">
   <div class="part-head"><h3>Куплет 2</h3><span class="t">1:19–1:39</span><span class="note">9 кадров</span><span class="note">заправка и кафе на Route 9</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">44</span><span class="time">1:19–1:21<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Заправка с кафе на Route 9, полдень: пикап заезжает; у колонок собаки, люди сидят на скамейках, у входа мотоцикл.</span><span class="lyric">Route 9, she called me &quot;hon&quot;</span></div></li>
-    <li class="fr"><span class="n">45</span><span class="time">1:21–1:24<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 заправляет машину и треплет собаку за ухом.</span></div></li>
-    <li class="fr"><span class="n">46</span><span class="time">1:24–1:26<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Кафе: официантка ставит на стол пирог с шариком мороженого.</span><span class="lyric">Pie à la mode, asked where I&#x27;m from</span></div></li>
-    <li class="fr"><span class="n">47</span><span class="time">1:26–1:27<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: участник 2 поёт.</span></div></li>
-    <li class="fr"><span class="n">48</span><span class="time">1:27–1:29<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>За соседним столом смеются две девушки. Одна смотрит в их сторону.</span><span class="lyric">&quot;Depends which day,&quot; she laughed</span></div></li>
-    <li class="fr"><span class="n">49</span><span class="time">1:29–1:31<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Встречаются взглядами, участник 2 улыбается в ответ.</span><span class="lyric">&quot;you&#x27;re the best&quot;</span></div></li>
-    <li class="fr"><span class="n">50</span><span class="time">1:31–1:34<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: пальцы на струнах.</span></div></li>
-    <li class="fr"><span class="n">51</span><span class="time">1:34–1:36<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>В окне кафе на западе растёт грозовая туча.</span><span class="lyric">Thunderhead building — took the road west</span></div></li>
-    <li class="fr"><span class="n">52</span><span class="time">1:36–1:39<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>На выходе из кафе сталкиваются с девушками в дверях и заговаривают.</span></div></li>
+    <li class="fr"><span class="n">45</span><span class="time">1:19–1:21<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Заправка с кафе на Route 9, полдень: пикап сворачивает с дороги и заезжает к колонкам; у колонок собаки, люди на скамейках, у входа мотоцикл.</span><span class="lyric">Route 9, she called me &quot;hon&quot;</span><span class="link">↳ связка с кадром 44: <b>смысл</b> — указатель Route 9 — и вот она, заправка; на этот раз заезжают</span></div></li>
+    <li class="fr"><span class="n">46</span><span class="time">1:21–1:24<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Пикап встал: участник 1 уже у бака с пистолетом и треплет подбежавшую собаку за ухом.</span><span class="link">↳ связка с кадром 45: <b>движение</b> — пикап остановился — он уже у бака</span></div></li>
+    <li class="fr"><span class="n">47</span><span class="time">1:24–1:26<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Кафе: официантка ставит на стол пирог с шариком мороженого.</span><span class="lyric">Pie à la mode, asked where I&#x27;m from</span></div></li>
+    <li class="fr"><span class="n">48</span><span class="time">1:26–1:27<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: участник 2 поёт.</span></div></li>
+    <li class="fr"><span class="n">49</span><span class="time">1:27–1:29<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>За соседним столом смеются две девушки. Одна смотрит в их сторону.</span><span class="lyric">&quot;Depends which day,&quot; she laughed</span></div></li>
+    <li class="fr"><span class="n">50</span><span class="time">1:29–1:31<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Встречаются взглядами, участник 2 улыбается в ответ и отводит глаза к окну.</span><span class="lyric">&quot;you&#x27;re the best&quot;</span><span class="link">↳ связка с кадром 49: <b>взгляд</b> — она смотрит — он отвечает</span></div></li>
+    <li class="fr"><span class="n">51</span><span class="time">1:31–1:34<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: пальцы на струнах.</span></div></li>
+    <li class="fr"><span class="n">52</span><span class="time">1:34–1:36<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>За окном кафе на западе растёт грозовая туча.</span><span class="lyric">Thunderhead building — took the road west</span><span class="link">↳ связка с кадром 51: <b>взгляд</b> — отвёл глаза к окну — видим, что за ним</span></div></li>
+    <li class="fr"><span class="n">53</span><span class="time">1:36–1:39<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>На выходе из кафе сталкиваются с девушками в дверях и заговаривают.</span></div></li>
   </ol>
 </div>
 <div class="part" id="pc2">
   <div class="part-head"><h3>Предприпев 2</h3><span class="t">1:39–1:54</span><span class="note">7 кадров</span><span class="note">знакомство, карта, гитара</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">53</span><span class="time">1:39–1:41<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>У пикапа болтают вчетвером. Девушка кивает на гитару в кузове.</span><span class="lyric">Windows down, feel the wind blow free</span></div></li>
-    <li class="fr"><span class="n">54</span><span class="time">1:41–1:44<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 раскладывает карту на капоте и показывает девушкам жирную отметку: «вот, едем туда».</span><span class="lyric">Night is young, just the road and me</span></div></li>
-    <li class="fr"><span class="n">55</span><span class="time">1:44–1:45<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Девушки переглядываются: «а что там?» Он разводит руками.</span></div></li>
-    <li class="fr"><span class="n">56</span><span class="time">1:45–1:46<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: участник 2 поёт.</span></div></li>
-    <li class="fr"><span class="n">57</span><span class="time">1:46–1:49<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 достаёт гитару и садится на откинутый борт.</span><span class="lyric">Every mile&#x27;s on my side</span></div></li>
-    <li class="fr"><span class="n">58</span><span class="time">1:49–1:51<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Люди на заправке оборачиваются и подтягиваются ближе.</span></div></li>
-    <li class="fr"><span class="n">59</span><span class="time">1:51–1:54<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 встаёт на подножку и запевает.</span><span class="lyric">So let&#x27;s ride</span></div></li>
+    <li class="fr"><span class="n">54</span><span class="time">1:39–1:41<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>У пикапа болтают вчетвером. Девушка кивает на гитару в кузове.</span><span class="lyric">Windows down, feel the wind blow free</span></div></li>
+    <li class="fr"><span class="n">55</span><span class="time">1:41–1:44<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 раскладывает карту на капоте и показывает девушкам жирную отметку: «вот, едем туда».</span><span class="lyric">Night is young, just the road and me</span></div></li>
+    <li class="fr"><span class="n">56</span><span class="time">1:44–1:45<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Девушки переглядываются: «а что там?» Он разводит руками.</span></div></li>
+    <li class="fr"><span class="n">57</span><span class="time">1:45–1:46<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: участник 2 поёт.</span></div></li>
+    <li class="fr"><span class="n">58</span><span class="time">1:46–1:49<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 достаёт гитару из кузова и садится на откинутый борт.</span><span class="lyric">Every mile&#x27;s on my side</span><span class="link">↳ связка с кадром 57: <b>смысл</b> — девушка кивнула на гитару — он её достаёт</span></div></li>
+    <li class="fr"><span class="n">59</span><span class="time">1:49–1:51<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Звучат первые аккорды — люди на заправке оборачиваются и подтягиваются ближе.</span><span class="link">↳ связка с кадром 58: <b>звук</b> — первые аккорды — люди оборачиваются</span></div></li>
+    <li class="fr"><span class="n">60</span><span class="time">1:51–1:54<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 встаёт на подножку и запевает.</span><span class="lyric">So let&#x27;s ride</span></div></li>
   </ol>
 </div>
 <div class="part" id="ch2">
   <div class="part-head"><h3>Припев 2</h3><span class="t">1:54–2:14</span><span class="note">11 кадров</span><span class="note">все поют у машины на заправке</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">60</span><span class="time">1:54–1:56<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Общий план: у пикапа на заправке все поют припев, участник 1 играет на борту.</span><span class="lyric">Ride on, Ride on</span></div></li>
-    <li class="fr"><span class="n">61</span><span class="time">1:56–1:58<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Девушки подпевают и хлопают в такт.</span></div></li>
-    <li class="fr"><span class="n">62</span><span class="time">1:58–1:59<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно.</span><span class="lyric">Head held high</span></div></li>
-    <li class="fr"><span class="n">63</span><span class="time">1:59–2:00<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Байкер подпевает и стучит ладонью по колонке.</span></div></li>
-    <li class="fr"><span class="n">64</span><span class="time">2:00–2:02<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Собака виляет хвостом у ног.</span></div></li>
-    <li class="fr"><span class="n">65</span><span class="time">2:02–2:04<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Средний план: участник 2 поёт, девушки рядом.</span><span class="lyric">No guide, no plan, no reason why</span></div></li>
-    <li class="fr"><span class="n">66</span><span class="time">2:04–2:05<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 тычет в карту на капоте, все смеются.</span></div></li>
-    <li class="fr"><span class="n">67</span><span class="time">2:05–2:07<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Руки на струнах.</span></div></li>
-    <li class="fr"><span class="n">68</span><span class="time">2:07–2:09<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Общий план: поют все.</span><span class="lyric">Ride on, And on / No way out</span></div></li>
-    <li class="fr"><span class="n">69</span><span class="time">2:09–2:12<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Полароид: девушка ставит камеру на капот, все вчетвером с картой в руках сбиваются в кадр — вспышка.</span><span class="lyric">What will be next, we will figure out</span></div></li>
-    <li class="fr"><span class="n">70</span><span class="time">2:12–2:14<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Снимок выползает из камеры. Девушка машет им: фото остаётся у неё.</span></div></li>
+    <li class="fr"><span class="n">61</span><span class="time">1:54–1:56<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Общий план: у пикапа на заправке все поют припев, участник 1 играет на борту.</span><span class="lyric">Ride on, Ride on</span></div></li>
+    <li class="fr"><span class="n">62</span><span class="time">1:56–1:58<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Девушки подпевают и хлопают в такт.</span></div></li>
+    <li class="fr"><span class="n">63</span><span class="time">1:58–1:59<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно.</span><span class="lyric">Head held high</span></div></li>
+    <li class="fr"><span class="n">64</span><span class="time">1:59–2:00<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Байкер подпевает и стучит ладонью по колонке.</span></div></li>
+    <li class="fr"><span class="n">65</span><span class="time">2:00–2:02<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Собака у ног виляет хвостом в такт.</span><span class="link">↳ связка с кадром 64: <b>ритм</b> — стук ладонью — хвост в такт</span></div></li>
+    <li class="fr"><span class="n">66</span><span class="time">2:02–2:04<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Средний план: участник 2 поёт, девушки рядом.</span><span class="lyric">No guide, no plan, no reason why</span></div></li>
+    <li class="fr"><span class="n">67</span><span class="time">2:04–2:05<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 тычет в карту на капоте, все смеются.</span></div></li>
+    <li class="fr"><span class="n">68</span><span class="time">2:05–2:07<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Руки на струнах.</span></div></li>
+    <li class="fr"><span class="n">69</span><span class="time">2:07–2:09<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Общий план: поют все.</span><span class="lyric">Ride on, And on / No way out</span></div></li>
+    <li class="fr"><span class="n">70</span><span class="time">2:09–2:12<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Полароид: девушка ставит камеру на капот, все вчетвером с картой в руках сбиваются в кадр — вспышка.</span><span class="lyric">What will be next, we will figure out</span></div></li>
+    <li class="fr"><span class="n">71</span><span class="time">2:12–2:14<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Снимок выползает из камеры. Девушка машет им: фото остаётся у неё.</span><span class="link">↳ связка с кадром 70: <b>движение</b> — вспышка — снимок выползает</span></div></li>
   </ol>
 </div>
 <div class="part" id="inst2">
   <div class="part-head"><h3>Проигрыш</h3><span class="t">2:14–2:19</span><span class="note">2 кадра</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">71</span><span class="time">2:14–2:17<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап уезжает с заправки на запад, к туче. Девушки машут вслед.</span></div></li>
-    <li class="fr"><span class="n">72</span><span class="time">2:17–2:19<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Крупно: на полароиде проявляются четверо и карта с отметкой.</span></div></li>
+    <li class="fr"><span class="n">72</span><span class="time">2:14–2:17<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап уезжает с заправки на запад, к туче. Девушки машут вслед.</span><span class="link">↳ связка с кадром 71: <b>движение</b> — девушка машет — пикап уезжает</span></div></li>
+    <li class="fr"><span class="n">73</span><span class="time">2:17–2:19<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Крупно: на полароиде проявляются четверо и карта с отметкой.</span><span class="link">↳ связка с кадром 72: <b>предмет</b> — тот самый снимок</span></div></li>
   </ol>
 </div>
 <div class="part" id="br">
   <div class="part-head"><h3>Бридж</h3><span class="t">2:19–2:32</span><span class="note">6 кадров</span><span class="note">ночь, ливень</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">73</span><span class="time">2:19–2:22<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Ночь, ливень, дворники; фары выхватывают мокрую дорогу.</span><span class="lyric">State line, moonlight on the hood</span></div></li>
-    <li class="fr"><span class="n">74</span><span class="time">2:22–2:23<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Знак границы штата в свете фар.</span></div></li>
-    <li class="fr"><span class="n">75</span><span class="time">2:23–2:24<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Свернули не туда: участник 1 крутит карту, оба смеются, разворот.</span><span class="lyric">Every wrong turn feels like good</span></div></li>
-    <li class="fr"><span class="n">76</span><span class="time">2:24–2:27<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: участник 2 поёт в темноте, на стекле капли и отсветы.</span></div></li>
-    <li class="fr"><span class="n">77</span><span class="time">2:27–2:29<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап с разгона проходит затопленный участок дороги, вода веером. Дождь кончается, на мокрый капот ложится лунный свет.</span><span class="lyric">Tank runs low — grit and luck</span></div></li>
-    <li class="fr"><span class="n">78</span><span class="time">2:29–2:32<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 2 похлопывает приборную панель: «держись».</span><span class="lyric">Keep it talking, keep the truck</span></div></li>
+    <li class="fr"><span class="n">74</span><span class="time">2:19–2:22<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Ночь, ливень, дворники; фары выхватывают мокрую дорогу.</span><span class="lyric">State line, moonlight on the hood</span></div></li>
+    <li class="fr"><span class="n">75</span><span class="time">2:22–2:23<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Знак границы штата в свете фар.</span><span class="link">↳ связка с кадром 74: <b>свет</b> — фары выхватывают знак</span></div></li>
+    <li class="fr"><span class="n">76</span><span class="time">2:23–2:24<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Свернули не туда: участник 1 крутит карту, оба смеются, разворот.</span><span class="lyric">Every wrong turn feels like good</span></div></li>
+    <li class="fr"><span class="n">77</span><span class="time">2:24–2:27<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Сверхкрупно: участник 2 поёт в темноте, на стекле капли и отсветы.</span></div></li>
+    <li class="fr"><span class="n">78</span><span class="time">2:27–2:29<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап с разгона проходит затопленный участок дороги, вода веером. Дождь кончается, на мокрый капот ложится лунный свет.</span><span class="lyric">Tank runs low — grit and luck</span></div></li>
+    <li class="fr"><span class="n">79</span><span class="time">2:29–2:32<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 2 похлопывает приборную панель: «держись».</span><span class="lyric">Keep it talking, keep the truck</span><span class="link">↳ связка с кадром 78: <b>смысл</b> — прошли воду — «держись»</span></div></li>
   </ol>
 </div>
 <div class="part" id="v3">
   <div class="part-head"><h3>Куплет 3</h3><span class="t">2:32–2:52</span><span class="note">8 кадров</span><span class="note">мотель</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">79</span><span class="time">2:32–2:34<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Городок без единого светофора, ночь, мигает вывеска мотеля.</span><span class="lyric">Past a town with no stoplight</span></div></li>
-    <li class="fr"><span class="n">80</span><span class="time">2:34–2:37<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Номер мотеля: щелчок выключателя, вентилятор под потолком не крутится.</span><span class="lyric">Motel fan — not works tonight</span></div></li>
-    <li class="fr"><span class="n">81</span><span class="time">2:37–2:39<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 падает на кровать и засыпает прямо в одежде.</span></div></li>
-    <li class="fr"><span class="n">82</span><span class="time">2:39–2:42<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 2 не спится: телевизор светит без звука, он берёт карту.</span></div></li>
-    <li class="fr"><span class="n">83</span><span class="time">2:42–2:44<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>В свете телевизора ведёт пальцем к жирной отметке и ставит ручкой свою отметку на пути.</span><span class="lyric">Every mile&#x27;s a brand new mark</span></div></li>
-    <li class="fr"><span class="n">84</span><span class="time">2:44–2:47<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно в голубом свете экрана.</span></div></li>
-    <li class="fr"><span class="n">85</span><span class="time">2:47–2:50<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>На часах 4:30. Участник 2 трясёт участника 1: «вставай, поехали».</span><span class="lyric">Found my motion in the dark</span></div></li>
-    <li class="fr"><span class="n">86</span><span class="time">2:50–2:52<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап выезжает со стоянки мотеля в темноту.</span></div></li>
+    <li class="fr"><span class="n">80</span><span class="time">2:32–2:34<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Городок без единого светофора, ночь, мигает вывеска мотеля.</span><span class="lyric">Past a town with no stoplight</span></div></li>
+    <li class="fr"><span class="n">81</span><span class="time">2:34–2:37<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Дверь номера открывается, входят мокрые; щелчок выключателя — вентилятор под потолком не крутится.</span><span class="lyric">Motel fan — not works tonight</span><span class="link">↳ связка с кадром 80: <b>вход</b> — из-под вывески — в дверь номера</span></div></li>
+    <li class="fr"><span class="n">82</span><span class="time">2:37–2:39<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 падает на кровать и засыпает прямо в одежде.</span><span class="link">↳ связка с кадром 81: <b>движение</b> — вошёл — и сразу на кровать</span></div></li>
+    <li class="fr"><span class="n">83</span><span class="time">2:39–2:42<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 2 не спится: телевизор светит без звука, он берёт карту.</span></div></li>
+    <li class="fr"><span class="n">84</span><span class="time">2:42–2:44<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>В свете телевизора ведёт пальцем к жирной отметке и ставит ручкой свою отметку на пути.</span><span class="lyric">Every mile&#x27;s a brand new mark</span><span class="link">↳ связка с кадром 83: <b>движение</b> — взял карту — палец по ней</span></div></li>
+    <li class="fr"><span class="n">85</span><span class="time">2:44–2:47<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно в голубом свете экрана.</span><span class="link">↳ связка с кадром 84: <b>свет</b> — тот же голубой свет телевизора</span></div></li>
+    <li class="fr"><span class="n">86</span><span class="time">2:47–2:50<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>На часах 4:30. Участник 2 трясёт участника 1: «вставай, поехали».</span><span class="lyric">Found my motion in the dark</span></div></li>
+    <li class="fr"><span class="n">87</span><span class="time">2:50–2:52<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап выезжает со стоянки мотеля в темноту.</span><span class="link">↳ связка с кадром 86: <b>смысл</b> — «поехали» — выезжают</span></div></li>
   </ol>
 </div>
 <div class="part" id="pc3">
   <div class="part-head"><h3>Предприпев 3</h3><span class="t">2:52–3:10</span><span class="note">8 кадров</span><span class="note">последний отрезок до отметки</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">87</span><span class="time">2:52–2:55<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Серпантин в предрассветной синеве, свет фар.</span><span class="lyric">Windows down, feel the wind blow free</span></div></li>
-    <li class="fr"><span class="n">88</span><span class="time">2:55–2:56<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: гриф акустики.</span></div></li>
-    <li class="fr"><span class="n">89</span><span class="time">2:56–2:57<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 спросонья держит карту: отметка совсем рядом.</span></div></li>
-    <li class="fr"><span class="n">90</span><span class="time">2:57–3:00<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно.</span><span class="lyric">Night is young, just the road and me</span></div></li>
-    <li class="fr"><span class="n">91</span><span class="time">3:00–3:02<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Горизонт загорается, пикап на подъёме.</span><span class="lyric">The horizon&#x27;s burning wide</span></div></li>
-    <li class="fr"><span class="n">92</span><span class="time">3:02–3:05<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Дорога кончается площадкой. Они выходят и идут к краю.</span></div></li>
-    <li class="fr"><span class="n">93</span><span class="time">3:05–3:07<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Лица обоих: смотрят вперёд и замирают.</span><span class="lyric">So let&#x27;s ride</span></div></li>
-    <li class="fr"><span class="n">94</span><span class="time">3:07–3:10<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап на площадке у самого края; впереди туман и рыжая полоса горизонта.</span></div></li>
+    <li class="fr"><span class="n">88</span><span class="time">2:52–2:55<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Серпантин в предрассветной синеве, свет фар.</span><span class="lyric">Windows down, feel the wind blow free</span></div></li>
+    <li class="fr"><span class="n">89</span><span class="time">2:55–2:56<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Сверхкрупно: гриф акустики.</span></div></li>
+    <li class="fr"><span class="n">90</span><span class="time">2:56–2:57<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 спросонья держит карту: отметка совсем рядом.</span></div></li>
+    <li class="fr"><span class="n">91</span><span class="time">2:57–3:00<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт крупно.</span><span class="lyric">Night is young, just the road and me</span></div></li>
+    <li class="fr"><span class="n">92</span><span class="time">3:00–3:02<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Горизонт загорается, пикап на подъёме.</span><span class="lyric">The horizon&#x27;s burning wide</span></div></li>
+    <li class="fr"><span class="n">93</span><span class="time">3:02–3:05<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Дорога кончается площадкой. Они выходят и идут к краю.</span></div></li>
+    <li class="fr"><span class="n">94</span><span class="time">3:05–3:07<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап на площадке у самого края; впереди туман и рыжая полоса горизонта.</span><span class="lyric">So let&#x27;s ride</span></div></li>
+    <li class="fr"><span class="n">95</span><span class="time">3:07–3:10<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Лица обоих: смотрят вперёд и замирают.</span></div></li>
   </ol>
 </div>
 <div class="part" id="ch3">
   <div class="part-head"><h3>Финальный припев</h3><span class="t">3:10–3:30</span><span class="note">11 кадров</span><span class="note">вид, ради которого ехали; девушки приезжают следом</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">95</span><span class="time">3:10–3:12<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Главный вид: камера взлетает над краем, внизу море облаков, из-за гор встаёт солнце.</span><span class="lyric">Ride on, Ride on</span></div></li>
-    <li class="fr"><span class="n">96</span><span class="time">3:12–3:14<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 2 выдыхает и смеётся.</span></div></li>
-    <li class="fr"><span class="n">97</span><span class="time">3:14–3:15<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт на краю.</span><span class="lyric">Head held high</span></div></li>
-    <li class="fr"><span class="n">98</span><span class="time">3:15–3:17<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Оба сидят на капоте у края обрыва, играют и поют, солнце за спиной.</span><span class="lyric">No guide, no plan, no reason why</span></div></li>
-    <li class="fr"><span class="n">99</span><span class="time">3:17–3:19<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>По серпантину к площадке поднимается ещё одна машина.</span></div></li>
-    <li class="fr"><span class="n">100</span><span class="time">3:19–3:20<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Из машины выходят девушки с заправки. Одна поднимает полароид.</span></div></li>
-    <li class="fr"><span class="n">101</span><span class="time">3:20–3:22<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Оба оборачиваются: неожиданность, смех.</span><span class="lyric">Ride on, And on</span></div></li>
-    <li class="fr"><span class="n">102</span><span class="time">3:22–3:24<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт, девушки подходят.</span><span class="lyric">Live out loud</span></div></li>
-    <li class="fr"><span class="n">103</span><span class="time">3:24–3:25<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Девушка показывает снимок: на нём карта с отметкой. «Мы тоже захотели узнать».</span></div></li>
-    <li class="fr"><span class="n">104</span><span class="time">3:25–3:27<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Вчетвером у края: участник 2 поёт, участник 1 играет, девушки рядом.</span><span class="lyric">What will be next, we will figure out</span></div></li>
-    <li class="fr"><span class="n">105</span><span class="time">3:27–3:30<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Камера отлетает: четверо на краю, солнце встаёт.</span></div></li>
+    <li class="fr"><span class="n">96</span><span class="time">3:10–3:12<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Главный вид: камера взлетает над краем, внизу море облаков, из-за гор встаёт солнце.</span><span class="lyric">Ride on, Ride on</span><span class="link">↳ связка с кадром 95: <b>взгляд</b> — смотрят вперёд — видим то, что видят они</span></div></li>
+    <li class="fr"><span class="n">97</span><span class="time">3:12–3:14<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 2 выдыхает и смеётся.</span></div></li>
+    <li class="fr"><span class="n">98</span><span class="time">3:14–3:15<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт на краю.</span><span class="lyric">Head held high</span></div></li>
+    <li class="fr"><span class="n">99</span><span class="time">3:15–3:17<span class="tags"><span class="tag perf">перформанс</span></span></span><div class="what"><span>Оба сидят на капоте у края обрыва, играют и поют, солнце за спиной.</span><span class="lyric">No guide, no plan, no reason why</span></div></li>
+    <li class="fr"><span class="n">100</span><span class="time">3:17–3:19<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Снизу доносится гул мотора: по серпантину к площадке поднимается ещё одна машина.</span></div></li>
+    <li class="fr"><span class="n">101</span><span class="time">3:19–3:20<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Из машины выходят девушки с заправки. Одна поднимает полароид.</span></div></li>
+    <li class="fr"><span class="n">102</span><span class="time">3:20–3:22<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Хлопает дверца — оба оборачиваются: неожиданность, смех.</span><span class="lyric">Ride on, And on</span><span class="link">↳ связка с кадром 101: <b>звук</b> — хлопнула дверца — оборачиваются</span></div></li>
+    <li class="fr"><span class="n">103</span><span class="time">3:22–3:24<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 поёт, девушки подходят.</span><span class="lyric">Live out loud</span></div></li>
+    <li class="fr"><span class="n">104</span><span class="time">3:24–3:25<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Девушка показывает снимок: на нём карта с отметкой. «Мы тоже захотели узнать».</span><span class="link">↳ связка с кадром 103: <b>предмет</b> — тот самый полароид</span></div></li>
+    <li class="fr"><span class="n">105</span><span class="time">3:25–3:27<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Вчетвером у края: участник 2 поёт, участник 1 играет, девушки рядом.</span><span class="lyric">What will be next, we will figure out</span></div></li>
+    <li class="fr"><span class="n">106</span><span class="time">3:27–3:30<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Камера отлетает: четверо на краю, солнце встаёт.</span></div></li>
   </ol>
 </div>
 <div class="part" id="outro">
   <div class="part-head"><h3>Концовка</h3><span class="t">3:30–3:51</span><span class="note">8 кадров</span><span class="note">встречают рассвет</span></div>
   <ol class="frames">
-    <li class="fr"><span class="n">106</span><span class="time">3:30–3:32<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Все четверо сидят на капоте, встречают рассвет, кофе по кругу.</span><span class="lyric">Still going</span></div></li>
-    <li class="fr"><span class="n">107</span><span class="time">3:32–3:35<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 тихо поёт.</span><span class="lyric">Still going</span></div></li>
-    <li class="fr"><span class="n">108</span><span class="time">3:35–3:38<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Полароид с заправки ложится на карту рядом с жирной отметкой.</span><span class="lyric">And what next?</span></div></li>
-    <li class="fr"><span class="n">109</span><span class="time">3:38–3:40<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 переворачивает карту — на обороте ещё одна жирная отметка. Все переглядываются.</span><span class="lyric">Let&#x27;s figure out</span></div></li>
-    <li class="fr"><span class="n">110</span><span class="time">3:40–3:43<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Новый полароид: вчетвером на фоне рассвета, вспышка.</span></div></li>
-    <li class="fr"><span class="n">111</span><span class="time">3:43–3:45<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап и машина девушек уезжают вместе по залитой солнцем дороге.</span></div></li>
-    <li class="fr"><span class="n">112</span><span class="time">3:45–3:48<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Последний общий план: вид с края.</span></div></li>
-    <li class="fr"><span class="n">113</span><span class="time">3:48–3:51<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Надпись PHOENIXSONATA — Ride On поверх вида, в стиле обложек группы.</span></div></li>
+    <li class="fr"><span class="n">107</span><span class="time">3:30–3:32<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Все четверо сидят на капоте, встречают рассвет, кофе по кругу.</span><span class="lyric">Still going</span></div></li>
+    <li class="fr"><span class="n">108</span><span class="time">3:32–3:35<span class="tags"><span class="tag perf">перформанс</span><span class="tag sing">поёт</span></span></span><div class="what"><span>Участник 2 тихо поёт.</span><span class="lyric">Still going</span></div></li>
+    <li class="fr"><span class="n">109</span><span class="time">3:35–3:38<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Полароид с заправки ложится на карту рядом с жирной отметкой.</span><span class="lyric">And what next?</span></div></li>
+    <li class="fr"><span class="n">110</span><span class="time">3:38–3:40<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Участник 1 переворачивает карту — на обороте ещё одна жирная отметка. Все переглядываются.</span><span class="lyric">Let&#x27;s figure out</span><span class="link">↳ связка с кадром 109: <b>движение</b> — карту переворачивают</span></div></li>
+    <li class="fr"><span class="n">111</span><span class="time">3:40–3:43<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Новый полароид: вчетвером на фоне рассвета, вспышка.</span></div></li>
+    <li class="fr"><span class="n">112</span><span class="time">3:43–3:45<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Пикап и машина девушек уезжают вместе по залитой солнцем дороге.</span></div></li>
+    <li class="fr"><span class="n">113</span><span class="time">3:45–3:48<span class="tags"><span class="tag road">дорога</span></span></span><div class="what"><span>Последний общий план: вид с края.</span></div></li>
+    <li class="fr"><span class="n">114</span><span class="time">3:48–3:51<span class="tags"><span class="tag plot">сюжет</span></span></span><div class="what"><span>Надпись PHOENIXSONATA — Ride On поверх вида, в стиле обложек группы.</span></div></li>
   </ol>
 </div>
 
@@ -505,7 +526,7 @@ table.cost tr.total td { font-weight: 600; border-top: 2px solid var(--ink); bor
   <div class="tablewrap">
   <table class="cost">
     <tr><th>Статья</th><th class="num">Всё в Kling 4.0</th><th class="num">Дорога и сюжет в H3 Max</th></tr>
-    <tr><td>Дорога и сюжет: 74 кадров × 4 с, запас 1,5 на переделки</td><td class="num">≈ $104</td><td class="num">≈ $71</td></tr>
+    <tr><td>Дорога и сюжет: 75 кадров × 4 с, запас 1,5 на переделки</td><td class="num">≈ $104</td><td class="num">≈ $71</td></tr>
     <tr><td>Перформанс без пения: руки на струнах, скрипка, люди (16 кадров)</td><td class="num">≈ $23</td><td class="num">≈ $23</td></tr>
     <tr><td>Пение участника 2: 23 кадров, ≈ 47 с — длинные дубли под голос и общие планы</td><td class="num">≈ $33</td><td class="num">≈ $33</td></tr>
     <tr><td>Картинки-основы, ≈ 95 штук с запасом</td><td class="num">≈ $49</td><td class="num">≈ $49</td></tr>
@@ -513,10 +534,10 @@ table.cost tr.total td { font-weight: 600; border-top: 2px solid var(--ink); bor
     <tr class="total"><td>Итого, оценка</td><td class="num">≈ $217</td><td class="num">≈ $184</td></tr>
   </table>
   </div>
-  <p class="meta">Бюджет — $200. При 113 кадрах он укладывается, если дорогу и сюжет делать в H3 Max: эта нейросеть дешевле и высоко стоит в слепом сравнении зрителей. Kling оставить для рук на струнах и скрипки. Окончательно выбираем после пробы. У поющих вместе людей на заправке губы под песню двигаться не будут — это общие планы, там это не видно.</p>
+  <p class="meta">Бюджет — $200. При 114 кадрах он укладывается, если дорогу и сюжет делать в H3 Max: эта нейросеть дешевле и высоко стоит в слепом сравнении зрителей. Kling оставить для рук на струнах и скрипки. Окончательно выбираем после пробы. У поющих вместе людей на заправке губы под песню двигаться не будут — это общие планы, там это не видно.</p>
 </section>
 
-<footer>Черновик 2.1: замечания от 27 и 28.11.2026. Время кадров снято с записи «Ride On» (мастеринг LANDR) по сетке тактов.</footer>
+<footer>Черновик 2.2: замечания от 27, 28 и 30.11.2026. Время кадров снято с записи «Ride On» (мастеринг LANDR) по сетке тактов.</footer>
 
 </div>
 </body>
